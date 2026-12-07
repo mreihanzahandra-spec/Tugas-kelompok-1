@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KontenUMKM - Platform Manajemen Media Sosial Khusus UMKM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                50: "#f0f3ff",
+                100: "#e0e7ff",
+                500: "#6366f1",
+                600: "#4f46e5",
+                700: "#4338ca",
+                900: "#1e1b4b",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(229, 231, 235, 0.8);
+      }
+      .gradient-text {
+        background: linear-gradient(135deg, #4f46e5 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .plat button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition: all 0.2s;
+        background-color: #334155;
+        color: #cbd5e1;
+        cursor: pointer;
+        border: none;
+      }
+      .plat button:hover {
+        background-color: #475569;
+        color: #ffffff;
+      }
+      .plat button.on {
+        background-color: #4f46e5;
+        color: #ffffff;
+        box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.35);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 font-sans text-slate-800 antialiased selection:bg-indigo-500 selection:text-white"
+  >
+    <!-- Header / Navbar -->
+    <header
+      class="sticky top-0 z-50 glass-card transition-all duration-300 shadow-sm"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Logo -->
+          <a href="#" class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/30"
+            >
+              <i class="fa-solid font-bold text-xl fa-share-nodes"></i>
+            </div>
+            <span class="text-2xl font-extrabold tracking-tight text-slate-900"
+              >Konten<span class="text-indigo-600">UMKM</span></span
+            >
+          </a>
+
+          <!-- Desktop Nav Links -->
+          <nav
+            class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600"
+          >
+            <a href="#fitur" class="hover:text-indigo-600 transition-colors"
+              >Fitur Utama</a
+            >
+            <a href="#simulasi" class="hover:text-indigo-600 transition-colors"
+              >Simulasi Planner</a
+            >
+            <a href="#alur" class="hover:text-indigo-600 transition-colors"
+              >Alur Kerja</a
+            >
+          </nav>
+
+          <!-- CTA Buttons -->
+          <div class="hidden md:flex items-center gap-4">
+            <a
+              href="index.html"
+              class="text-sm font-semibold text-slate-700 hover:text-indigo-600 transition-colors px-3 py-2"
+              >Masuk</a
+            >
+            <a
+              href="index.html"
+              class="text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl transition-all shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/35 hover:-translate-y-0.5"
+              >Masuk ke Sistem</a
+            >
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            class="md:hidden p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-slate-100"
+          >
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3"
+      >
+        <a
+          href="#fitur"
+          class="block py-2 text-slate-600 font-medium hover:text-indigo-600"
+          >Fitur Utama</a
+        >
+        <a
+          href="#simulasi"
+          class="block py-2 text-slate-600 font-medium hover:text-indigo-600"
+          >Simulasi Planner</a
+        >
+        <a
+          href="#alur"
+          class="block py-2 text-slate-600 font-medium hover:text-indigo-600"
+          >Alur Kerja</a
+        >
+        <div class="pt-4 border-t border-slate-100 flex flex-col gap-2">
+          <a
+            href="index.html"
+            class="text-center py-2.5 bg-indigo-600 text-white font-semibold rounded-xl"
+            >Masuk ke Sistem</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-32 bg-gradient-to-b from-indigo-50/50 via-white to-slate-50"
+    >
+      <div
+        class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-indigo-200/40 to-pink-200/40 rounded-full blur-3xl -z-10"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <!-- Badge -->
+          <div
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs sm:text-sm font-semibold mb-6 shadow-sm"
+          >
+            <span
+              class="flex h-2 w-2 rounded-full bg-indigo-600 animate-ping"
+            ></span>
+            <span>#1 Platform Medsos Solusi UMKM Indonesia</span>
+            <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+          </div>
+
+          <!-- Headline -->
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6"
+          >
+            Kelola Semua Media Sosial UMKM dalam
+            <span class="gradient-text">Satu Dashboard</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-lg sm:text-xl text-slate-600 leading-relaxed mb-8">
+            Rencanakan, setujui, dan jadwalkan konten ke Instagram, TikTok, FB
+            &amp; WhatsApp Status dari satu tempat. Terstruktur, cepat, dan
+            hemat waktu!
+          </p>
+
+          <!-- CTA Actions -->
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <a
+              href="index.html"
+              class="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all text-center flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-rocket"></i> Mulai Kelola Konten
+            </a>
+            <a
+              href="#simulasi"
+              class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-xl border border-slate-200 shadow-sm hover:border-slate-300 transition-all text-center flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-circle-play text-indigo-600"></i> Lihat Demo
+              Interaktif
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div
+            class="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-500 font-medium"
+          >
+            <span class="flex items-center gap-1.5"
+              ><i class="fa-solid fa-check text-emerald-600"></i> Alur Approval
+              Jelas</span
+            >
+            <span class="flex items-center gap-1.5"
+              ><i class="fa-solid fa-check text-emerald-600"></i> Kalender
+              Editorial</span
+            >
+            <span class="flex items-center gap-1.5"
+              ><i class="fa-solid fa-check text-emerald-600"></i> Rekap PDF
+              &amp; Excel</span
+            >
+          </div>
+        </div>
+
+        <!-- Hero Visual Preview Mockup -->
+        <div class="relative mx-auto max-w-5xl">
+          <div
+            class="rounded-2xl p-2 sm:p-4 bg-slate-900/5 ring-1 ring-slate-900/10 shadow-2xl backdrop-blur"
+          >
+            <div
+              class="bg-slate-900 rounded-xl overflow-hidden shadow-inner border border-slate-800"
+            >
+              <!-- Window header -->
+              <div
+                class="flex items-center justify-between px-4 py-3 bg-slate-800/80 border-b border-slate-700/50"
+              >
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-rose-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                  <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                </div>
+                <div
+                  class="text-xs text-slate-400 font-mono bg-slate-900 px-4 py-1 rounded-md border border-slate-700/50"
+                >
+                  app.kontenumkm.id/dashboard
+                </div>
+                <div class="w-12"></div>
+              </div>
+
+              <!-- Mockup Body -->
+              <div
+                class="p-4 sm:p-6 bg-slate-950 grid grid-cols-12 gap-4 text-white"
+              >
+                <!-- Sidebar Mini -->
+                <div
+                  class="hidden sm:block col-span-3 bg-slate-900/60 p-4 rounded-lg border border-slate-800 space-y-3"
+                >
+                  <div
+                    class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2"
+                  >
+                    Menu Utama
+                  </div>
+                  <div
+                    class="flex items-center gap-3 px-3 py-2 bg-indigo-600/20 text-indigo-400 rounded-lg text-sm font-semibold border border-indigo-500/30"
+                  >
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                  </div>
+                  <div
+                    class="flex items-center gap-3 px-3 py-2 text-slate-400 rounded-lg text-sm"
+                  >
+                    <i class="fa-solid fa-layer-group"></i> Manajemen Konten
+                  </div>
+                  <div
+                    class="flex items-center gap-3 px-3 py-2 text-slate-400 rounded-lg text-sm"
+                  >
+                    <i class="fa-solid fa-calendar-days"></i> Kalender Konten
+                  </div>
+                  <div
+                    class="flex items-center gap-3 px-3 py-2 text-slate-400 rounded-lg text-sm"
+                  >
+                    <i class="fa-solid fa-chart-line"></i> Laporan Rekap
+                  </div>
+                </div>
+
+                <!-- Main Dashboard Content -->
+                <div class="col-span-12 sm:col-span-9 space-y-4">
+                  <div class="grid grid-cols-3 gap-3">
+                    <div
+                      class="bg-slate-900 p-3 sm:p-4 rounded-xl border border-slate-800"
+                    >
+                      <div class="text-xs text-slate-400">Konten Disetujui</div>
+                      <div
+                        class="text-lg sm:text-2xl font-bold text-white mt-1"
+                      >
+                        12 Konten
+                      </div>
+                      <div class="text-[10px] sm:text-xs text-emerald-400 mt-1">
+                        <i class="fa-solid fa-check"></i> Siap tayang
+                      </div>
+                    </div>
+                    <div
+                      class="bg-slate-900 p-3 sm:p-4 rounded-xl border border-slate-800"
+                    >
+                      <div class="text-xs text-slate-400">Menunggu Review</div>
+                      <div
+                        class="text-lg sm:text-2xl font-bold text-amber-400 mt-1"
+                      >
+                        3 Konten
+                      </div>
+                      <div class="text-[10px] sm:text-xs text-amber-300 mt-1">
+                        <i class="fa-solid fa-clock"></i> Antrean Admin
+                      </div>
+                    </div>
+                    <div
+                      class="bg-slate-900 p-3 sm:p-4 rounded-xl border border-slate-800"
+                    >
+                      <div class="text-xs text-slate-400">Platform Aktif</div>
+                      <div
+                        class="text-lg sm:text-2xl font-bold text-indigo-400 mt-1"
+                      >
+                        4 Akun
+                      </div>
+                      <div class="text-[10px] sm:text-xs text-emerald-400 mt-1">
+                        <i class="fa-solid fa-link"></i> IG, TT, FB, WA
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Schedule Preview Item -->
+                  <div
+                    class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3"
+                  >
+                    <div
+                      class="flex items-center justify-between text-xs text-slate-400"
+                    >
+                      <span>Status Penjadwalan Hari Ini</span>
+                      <span
+                        class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[11px] font-semibold"
+                        >Semua Siap</span
+                      >
+                    </div>
+                    <div
+                      class="flex items-center justify-between bg-slate-950 p-3 rounded-lg border border-slate-800/80"
+                    >
+                      <div class="flex items-center gap-3">
+                        <div
+                          class="w-10 h-10 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-white"
+                        >
+                          <i class="fa-brands fa-instagram text-lg"></i>
+                        </div>
+                        <div>
+                          <div
+                            class="text-xs sm:text-sm font-semibold text-slate-200"
+                          >
+                            Promo Kopi Susu Gula Aren
+                          </div>
+                          <div class="text-[11px] text-slate-400">
+                            Tayang: 19:00 WIB • Instagram
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        class="text-xs bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 px-3 py-1 rounded-full"
+                        >Terjadwal</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Badge -->
+          <div
+            class="absolute -bottom-6 -left-6 hidden md:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-xl border border-slate-100"
+          >
+            <div
+              class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xl"
+            >
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 font-medium">
+                Manajemen Terpadu
+              </div>
+              <div class="text-sm font-bold text-slate-800">
+                3x Lebih Rapi &amp; Terjadwal
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid Section -->
+    <section id="fitur" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2
+            class="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-3"
+          >
+            Fitur Spesial UMKM
+          </h2>
+          <p
+            class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"
+          >
+            Semua Alat Manajemen Konten yang Anda Butuhkan
+          </p>
+          <p class="text-slate-600 mt-4 text-base sm:text-lg">
+            Dirancang khusus agar pemilik usaha kecil dan tim kreator dapat
+            mengelola media sosial secara profesional.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div
+            class="bg-slate-50 p-8 rounded-2xl border border-slate-100 hover:border-indigo-200 hover:shadow-xl hover:-translate-y-1 transition-all group"
+          >
+            <div
+              class="w-12 h-12 rounded-xl bg-indigo-60
